@@ -52,3 +52,16 @@ Không đưa service_role hoặc Secret Key vào GitHub.
 2. Upload các file trong thư mục vào Repository, ghi đè `index.html` và các file ứng dụng khác.
 3. **Giữ nguyên `config.js` hiện tại** để không mất cấu hình Supabase URL và public/anon key.
 4. Commit changes, chờ GitHub Pages triển khai, sau đó nhấn Ctrl+F5.
+
+
+## V1.7 – OT OCR review workflow fix
+
+- OT table structure is treated as fixed; daily values may change.
+- Selecting an OT image automatically starts OCR and scrolls to the review section.
+- The review table shows day 3H, day 3.5H, calculated day headcount, day Total read from image, day OT hours; and the equivalent night fields.
+- OCR column centers are calibrated to the fixed template: day 3H, day 3.5H, day Total, night 3H, night 3.5H, night Total.
+- The UI flags a mismatch when 3H + 3.5H does not equal the Total read from the image. Admin can correct values before confirming.
+- The review table is editable; changing a count updates headcount and OT-hour calculations without losing input focus.
+- Supabase schema is unchanged. Keep the existing config.js when deploying.
+
+OCR is still a best-effort browser OCR process. Always compare the detected values with the uploaded image before saving.
