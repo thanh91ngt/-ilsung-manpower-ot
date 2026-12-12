@@ -22,3 +22,10 @@ Không đưa service_role hoặc Secret Key vào GitHub.
 - Trường Code hiển thị trên App được lấy từ cột J của Excel.
 - Type of Manpower ở cột L vẫn được đọc nội bộ để phân loại Direct/Indirect trong KPI; không dùng làm trường Code hiển thị.
 - Standard MP Ca đêm tiếp tục lấy từ cột S.
+
+
+## V1.5 – Sửa đúng cấu trúc nhiều Sheet Excel
+- Code lấy từ cột J (không hiển thị Type of Manpower trong bảng xem trước).
+- Standard MP Ca đêm được tìm theo tiêu đề nhóm "Ca đêm" và tiêu đề con "Standard MP", không cố định ở cột S. Điều này xử lý được các Sheet có bố cục cột khác nhau (ví dụ W37 và W51).
+- Khi xem trước, ứng dụng hiển thị rõ cột Excel đang dùng cho Standard MP Ca đêm.
+- Khi cập nhật GitHub Pages, phải ghi đè `index.html` ở thư mục gốc Repository; không upload thư mục bọc bên ngoài. Giữ nguyên `config.js`.
