@@ -65,3 +65,14 @@ Không đưa service_role hoặc Secret Key vào GitHub.
 - Supabase schema is unchanged. Keep the existing config.js when deploying.
 
 OCR is still a best-effort browser OCR process. Always compare the detected values with the uploaded image before saving.
+
+
+## V1.8 – Thêm Line và nhập tiêu chuẩn OT thủ công
+
+- Trong bảng kiểm tra OCR có khối **Thêm Line bị OCR bỏ sót / thêm tiêu chuẩn thủ công**.
+- Admin nhập tên Line và số người cho 4 nhóm: Ca ngày 3H, Ca ngày 3,5H, Ca đêm 3H, Ca đêm 3,5H.
+- Nhấn **Thêm Line vào bảng kiểm tra** để thêm dòng vào danh sách chờ xác nhận.
+- Các dòng OCR vẫn sửa được tên Line và cả 4 số lượng; có thể xóa dòng nhận diện sai.
+- Tổng người và giờ OT được tính lại tự động. Dữ liệu chỉ ghi vào Supabase sau khi nhấn **Xác nhận lưu dữ liệu OT**.
+- Nếu OCR lỗi hoặc không nhận diện được dòng nào, khu vực thêm Line thủ công vẫn hiển thị để Admin nhập dữ liệu theo ảnh.
+- Giữ nguyên `config.js` khi cập nhật GitHub Pages. Không cần chạy lại SQL.
