@@ -63,3 +63,14 @@ Không cần build vì đây là static web app. Thư viện XLSX và Supabase J
 
 ## Dữ liệu tham chiếu Excel
 Workbook có nhiều sheet lịch sử. Mẫu JSON chỉ là bản tham chiếu từ sheet `W51 T5,6,7`; khi Admin upload file tuần mới, ứng dụng sẽ đọc sheet có `PROD P` và tạo tiêu chuẩn tuần mới.
+
+
+## Cấu hình Supabase dùng chung cho tất cả máy (bản cập nhật)
+
+1. Mở file `config.js` trong thư mục gốc bằng Notepad hoặc VS Code.
+2. Thay `PASTE_SUPABASE_PROJECT_URL_HERE` bằng Project URL trong Supabase → Project Settings → API.
+3. Thay `PASTE_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE` bằng anon/public key (hoặc publishable key) của dự án.
+4. Lưu file và upload/commit `config.js` cùng `index.html` lên GitHub Repository (ghi đè file cũ).
+5. Sau khi GitHub Pages cập nhật, tất cả máy truy cập website sẽ tự lấy cấu hình từ file này; không cần nhập URL/key trên từng máy.
+
+Lưu ý bảo mật: anon/publishable key được thiết kế để sử dụng ở frontend; an toàn phụ thuộc vào RLS và quyền truy cập đã cấu hình. Không bao giờ đưa `service_role` hoặc secret key vào `config.js` hay bất kỳ file frontend nào.
