@@ -29,3 +29,26 @@ Không đưa service_role hoặc Secret Key vào GitHub.
 - Standard MP Ca đêm được tìm theo tiêu đề nhóm "Ca đêm" và tiêu đề con "Standard MP", không cố định ở cột S. Điều này xử lý được các Sheet có bố cục cột khác nhau (ví dụ W37 và W51).
 - Khi xem trước, ứng dụng hiển thị rõ cột Excel đang dùng cho Standard MP Ca đêm.
 - Khi cập nhật GitHub Pages, phải ghi đè `index.html` ở thư mục gốc Repository; không upload thư mục bọc bên ngoài. Giữ nguyên `config.js`.
+
+## V1.6 – OCR ảnh OT và xác nhận trước khi lưu
+- Admin chọn ngày OT và upload ảnh bảng OT.
+- Trình duyệt dùng Tesseract.js để phóng to/tăng tương phản và nhận diện nội dung ảnh; ảnh không được gửi lên dịch vụ OCR bên ngoài.
+- Chỉ giữ các dòng có Bộ phận = PROD; bỏ các dòng Total và các bộ phận khác.
+- Bảng kiểm tra cho phép Admin sửa tên Line và số lượng trước khi lưu.
+- Ca ngày đọc hai cột 3H và 3,5H trong vùng đỏ; Ca đêm đọc hai cột 3H và 3,5H trong vùng xanh.
+- Giờ OT ca ngày = (người ngày 3H × 3) + (người ngày 3,5H × 3,5).
+- Giờ OT ca đêm = (người đêm 3H × 3) + (người đêm 3,5H × 3,5).
+- Hiển thị tổng nhân lực từng ca, tổng giờ từng ca và tổng giờ OT. Các cột Total đọc từ ảnh được giữ để Admin đối chiếu.
+- Chỉ khi Admin bấm “Xác nhận lưu dữ liệu OT” mới ghi các dòng vào Supabase.
+
+### Lưu ý OCR
+- OCR cần kết nối Internet lần đầu để tải thư viện Tesseract.js và mô hình ngôn ngữ; quá trình nhận diện chạy trong trình duyệt.
+- Ảnh cần chụp thẳng, đủ sáng, độ phân giải cao, không cắt mất cột Bộ phận / Nhóm / các cột giờ.
+- OCR có thể đọc nhầm chữ số hoặc tên Line; Admin bắt buộc kiểm tra và sửa bảng xem trước trước khi xác nhận.
+- Phiên bản này không lưu ảnh gốc vào Supabase Storage; chỉ lưu dữ liệu OT đã được Admin xác nhận.
+
+### Cập nhật GitHub Pages
+1. Giải nén ZIP.
+2. Upload các file trong thư mục vào Repository, ghi đè `index.html` và các file ứng dụng khác.
+3. **Giữ nguyên `config.js` hiện tại** để không mất cấu hình Supabase URL và public/anon key.
+4. Commit changes, chờ GitHub Pages triển khai, sau đó nhấn Ctrl+F5.
