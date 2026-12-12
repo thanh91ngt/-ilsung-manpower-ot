@@ -76,3 +76,18 @@ OCR is still a best-effort browser OCR process. Always compare the detected valu
 - Tổng người và giờ OT được tính lại tự động. Dữ liệu chỉ ghi vào Supabase sau khi nhấn **Xác nhận lưu dữ liệu OT**.
 - Nếu OCR lỗi hoặc không nhận diện được dòng nào, khu vực thêm Line thủ công vẫn hiển thị để Admin nhập dữ liệu theo ảnh.
 - Giữ nguyên `config.js` khi cập nhật GitHub Pages. Không cần chạy lại SQL.
+
+
+## Quy trình OT mới (V2.0)
+
+- Admin upload ảnh bảng OT để OCR và xác nhận **TIÊU CHUẨN OT** theo ngày, Line và 4 nhóm giờ: Ca ngày 3H, Ca ngày 3,5H, Ca đêm 3H, Ca đêm 3,5H.
+- Admin có thể sửa kết quả OCR, thêm Line thiếu hoặc xóa Line sai. Admin không nhập số người OT thực tế trong bước này.
+- User chỉ thấy các Line đã được Admin phân quyền và tiêu chuẩn OT của ngày tương ứng. User nhập số người OT thực tế vào 4 ô nhóm giờ rồi lưu.
+- Dữ liệu tách riêng: `ot_standard` (Admin) và `ot_actual` (User).
+
+### Cập nhật Supabase bắt buộc cho V2.0
+Trong Supabase SQL Editor, chạy file `supabase_ot_workflow_migration.sql` đi kèm. Migration mở rộng loại record và RLS:
+- Admin được tạo/sửa/xóa `ot_standard`.
+- User đã duyệt chỉ được tạo/sửa/xóa `ot_actual` cho Line được phân quyền.
+- User chỉ đọc tiêu chuẩn OT của Line được phân quyền.
+Không tắt RLS. Không dùng service_role ở trình duyệt.
