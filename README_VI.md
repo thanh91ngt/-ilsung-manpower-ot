@@ -91,3 +91,11 @@ Trong Supabase SQL Editor, chạy file `supabase_ot_workflow_migration.sql` đi 
 - User đã duyệt chỉ được tạo/sửa/xóa `ot_actual` cho Line được phân quyền.
 - User chỉ đọc tiêu chuẩn OT của Line được phân quyền.
 Không tắt RLS. Không dùng service_role ở trình duyệt.
+
+
+## V2.1 – Sửa User không thấy tiêu chuẩn OT
+
+- Tài khoản User tự chọn ngày OT có tiêu chuẩn đã được Admin công bố (mặc định là ngày mới nhất có tiêu chuẩn trên Line được phân quyền).
+- Chuẩn hóa tên Line có số 0 ở đầu: `LINE 03` và `LINE 3` được xem là cùng Line khi kiểm tra quyền truy cập.
+- Sau khi cập nhật GitHub, chạy thêm `supabase_ot_line_access_fix.sql` trong Supabase SQL Editor để đồng bộ kiểm tra quyền RLS.
+- Nếu vẫn không hiện tiêu chuẩn, kiểm tra Admin đã xác nhận lưu đúng ngày và User đã được phân quyền đúng Line.

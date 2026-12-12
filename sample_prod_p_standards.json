@@ -1,0 +1,122 @@
+[
+  {
+    "position": "Part Leader",
+    "system_group": "PROD_Office",
+    "type": "Indirect",
+    "standard": 1.0
+  },
+  {
+    "position": "Shift Leader",
+    "system_group": "PROD_Office",
+    "type": "Indirect",
+    "standard": 4.0
+  },
+  {
+    "position": "Line Leader",
+    "system_group": "Theo TC line",
+    "type": "Indirect",
+    "standard": 20.0
+  },
+  {
+    "position": "Support",
+    "system_group": "Theo TC line",
+    "type": "Indirect",
+    "standard": 22.0
+  },
+  {
+    "position": "LINE 01",
+    "system_group": "Line 1 - ILS",
+    "type": "Direct",
+    "standard": 30.0
+  },
+  {
+    "position": "LINE 02",
+    "system_group": "Line 2 - ILS",
+    "type": "Direct",
+    "standard": 46.0
+  },
+  {
+    "position": "LINE 03",
+    "system_group": "Line 1 - ILS",
+    "type": "Direct",
+    "standard": 46.0
+  },
+  {
+    "position": "LINE 04A",
+    "system_group": "Line 3 - ILS",
+    "type": "Direct",
+    "standard": 24.0
+  },
+  {
+    "position": "LINE 04B",
+    "system_group": "Line 3A - ILS",
+    "type": "Direct",
+    "standard": 28.0
+  },
+  {
+    "position": "LINE 05",
+    "system_group": "Line 4 - ILS",
+    "type": "Direct",
+    "standard": 52.0
+  },
+  {
+    "position": "LINE 07",
+    "system_group": "Line 7 - ILS",
+    "type": "Direct",
+    "standard": 24.0
+  },
+  {
+    "position": "LINE 08",
+    "system_group": "Line 8 - ILS",
+    "type": "Direct",
+    "standard": 40.0
+  },
+  {
+    "position": "LINE 09",
+    "system_group": "Line 9 - ILS",
+    "type": "Direct",
+    "standard": 20.0
+  },
+  {
+    "position": "LINE 10",
+    "system_group": "Line 10 - ILS",
+    "type": "Direct",
+    "standard": 46.0
+  },
+  {
+    "position": "LINE 12",
+    "system_group": "Line 12 - ILS",
+    "type": "Direct",
+    "standard": 37.0
+  },
+  {
+    "position": "Rework",
+    "system_group": "PROD_Rework-ILS",
+    "type": "Indirect",
+    "standard": 10.0
+  },
+  {
+    "position": "Giao nhận vật liệu",
+    "system_group": "PROD_Transfer material - ILS",
+    "type": "Indirect",
+    "standard": 6.0
+  },
+  {
+    "position": "Cordinator",
+    "system_group": "PROD_Office",
+    "type": "Indirect",
+    "standard": 3.0
+  },
+  {
+    "position": "Clear pending",
+    "system_group": "PROD_Rework-ILS",
+    "type": "Indirect",
+    "standard": 6.0
+  },
+  {
+    "position": "Lái xe nâng",
+    "system_group": "MM_Rear&RMA- ILS",
+    "type": "Indirect",
+    "standard": 2.0
+  }
+]

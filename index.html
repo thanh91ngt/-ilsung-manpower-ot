@@ -15,7 +15,9 @@ const STORE='ilsung_manpower_ot_v1';let state=load(), user={role:'admin',email:'
 function load(){try{return JSON.parse(localStorage.getItem(STORE))||{standards:[],actuals:[],ots:[],otStandards:[],otActuals:[],assignments:[],history:[]}}catch(e){return {standards:[],actuals:[],ots:[],otStandards:[],otActuals:[],assignments:[],history:[]}}}
 function save(){localStorage.setItem(STORE,JSON.stringify(state))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function admin(){return user.role==='admin'}function allowed(line){return mode==='demo'||admin()||user.lines.includes(line)}
+function admin(){return user.role==='admin'}
+function lineKey(value){let s=String(value||'').trim().toUpperCase().replace(/\\s+/g,' ');let m=s.match(/^LINE\\s*0*(\\d+)(.*)$/);return m?'LINE '+Number(m[1])+m[2]:s}
+function allowed(line){return mode==='demo'||admin()||user.lines.some(x=>lineKey(x)===lineKey(line))}
 function audit(action,detail){state.history.unshift({at:new Date().toLocaleString('vi-VN'),by:user.email,action,detail});save()}
 function standardFor(week){return state.standards.filter(x=>x.week===week)}
 function actualFor(week,date){return state.actuals.filter(x=>x.week===week&&(!date||x.date===date))}
@@ -49,9 +51,11 @@ function otPage(){
   <div class="row" style="margin-top:14px"><button id="confirmOT" disabled>Xác nhận lưu TIÊU CHUẨN OT</button><b id="otGrandTotal">Tổng giờ tiêu chuẩn: 0</b></div></section>
   <section class="panel"><h3>3. Tiêu chuẩn OT đã lưu</h3><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Line</th><th>Ngày 3H</th><th>Ngày 3,5H</th><th>Giờ chuẩn ngày</th><th>Đêm 3H</th><th>Đêm 3,5H</th><th>Giờ chuẩn đêm</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.line)}</td><td>${Number(x.day3||0)}</td><td>${Number(x.day35||0)}</td><td>${Number(x.dayHours||0).toFixed(1)}</td><td>${Number(x.night3||0)}</td><td>${Number(x.night35||0)}</td><td>${Number(x.nightHours||0).toFixed(1)}</td></tr>`).join('')||'<tr><td colspan="8">Chưa có tiêu chuẩn OT</td></tr>'}</tbody></table></div></section>`;
  }
- let standards=(state.otStandards||[]).filter(x=>x.date===day).filter(x=>allowed(x.line)).sort((a,b)=>a.line.localeCompare(b.line));
- let prior=(state.otActuals||[]).filter(x=>x.date===day);
- return `<div class="pagehead"><div><h1>OT Management – Nhập OT thực tế</h1><div class="muted">User nhập số người OT thực tế theo tiêu chuẩn Admin đã thiết lập.</div></div><span class="pill">USER INPUT</span></div><section class="panel"><div class="row"><div class="field"><label>Ngày OT</label><input id="userOTDate" type="date" value="${day}"></div></div><div id="userOTTableWrap">${userOTTable(standards,prior)}</div><div class="row" style="margin-top:14px"><button id="saveUserOT" ${standards.length?'':'disabled'}>Lưu số lượng OT thực tế</button><b id="userOTGrand">Tổng giờ OT thực tế: 0</b></div>${standards.length?'':'<div class="notice">Chưa có tiêu chuẩn OT cho ngày này hoặc Line chưa được Admin phân quyền. Vui lòng liên hệ Admin cập nhật tiêu chuẩn.</div>'}</section>
+ const availableOTDates=[...new Set((state.otStandards||[]).filter(x=>allowed(x.line)).map(x=>x.date))].sort();
+ const userDefaultOTDate=availableOTDates.slice(-1)[0]||day;
+ let standards=(state.otStandards||[]).filter(x=>x.date===userDefaultOTDate).filter(x=>allowed(x.line)).sort((a,b)=>a.line.localeCompare(b.line));
+ let prior=(state.otActuals||[]).filter(x=>x.date===userDefaultOTDate);
+ return `<div class="pagehead"><div><h1>OT Management – Nhập OT thực tế</h1><div class="muted">User nhập số người OT thực tế theo tiêu chuẩn Admin đã thiết lập.</div></div><span class="pill">USER INPUT</span></div><section class="panel"><div class="row"><div class="field"><label>Ngày OT</label><input id="userOTDate" type="date" value="${userDefaultOTDate}"></div></div><div id="userOTTableWrap">${userOTTable(standards,prior)}</div><div class="row" style="margin-top:14px"><button id="saveUserOT" ${standards.length?'':'disabled'}>Lưu số lượng OT thực tế</button><b id="userOTGrand">Tổng giờ OT thực tế: 0</b></div>${standards.length?'':'<div class="notice">Chưa có tiêu chuẩn OT cho ngày này hoặc Line chưa được Admin phân quyền. Vui lòng liên hệ Admin cập nhật tiêu chuẩn.</div>'}</section>
  <section class="panel"><h3>Lịch sử OT thực tế của bạn</h3><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Line</th><th>Ngày 3H</th><th>Ngày 3,5H</th><th>Đêm 3H</th><th>Đêm 3,5H</th><th>Tổng giờ thực tế</th></tr></thead><tbody>${prior.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.line)}</td><td>${x.day3||0}</td><td>${x.day35||0}</td><td>${x.night3||0}</td><td>${x.night35||0}</td><td><b>${Number(x.totalHours||0).toFixed(1)}</b></td></tr>`).join('')||'<tr><td colspan="7">Chưa nhập OT thực tế trong ngày.</td></tr>'}</tbody></table></div></section>`;
 }
 function userOTTable(standards,prior){
